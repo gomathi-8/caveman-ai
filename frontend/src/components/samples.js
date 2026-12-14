@@ -1,0 +1,3 @@
+export const SAMPLE_PROMPT = `Hello, I hope you are doing well. I would like you to please help me write a summary of our quarterly sales report. Basically, the report covers the period from July to September 2026, and total revenue was $48,500. I would really like you to focus on the main trends in order to help the team plan. The summary must not include any customer names. The summary must not include any customer names. Due to the fact that the board meets on 12 January, please keep it under 200 words. It is important to note that the Chennai region grew by 18%. Thank you so much in advance for your help!`
+
+export const QUALITY_TONE = { safe: 'text-cyan', review: 'text-lilac', risky: 'text-pink' }

@@ -1,0 +1,2 @@
+# Optional, larger download: neural semantic similarity
+sentence-transformers>=3.0

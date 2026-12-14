@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Design tokens: change the look of the whole app here. */
+@theme {
+  --color-bg: #050611;
+  --color-bg2: #0b1020;
+  --color-card: #11162a;
+  --color-violet: #8b35ff;
+  --color-cyan: #00d9ff;
+  --color-pink: #ff3cac;
+  --color-lilac: #c9c2e3;
+  --color-ink: #f5f5ff;
+  --color-muted: #9ca3af;
+  --color-line: #232a47;
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html { background: var(--color-bg); }
+body { color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; }
+::selection { background: #8b35ff88; }
+
+@layer components {
+  .panel { background: linear-gradient(180deg, #131930e6, #0d1124e6); border: 1px solid var(--color-line); border-radius: 18px; backdrop-filter: blur(10px); }
+  .field { width: 100%; background: #070a17; border: 1px solid var(--color-line); border-radius: 10px; padding: 10px 12px; color: var(--color-ink); transition: border-color .2s, box-shadow .2s; }
+  .field:hover { border-color: #384166; }
+  .field:focus { border-color: var(--color-violet); box-shadow: 0 0 0 3px #8b35ff33; outline: none; }
+  textarea.field { font-family: var(--font-mono); font-size: 13px; line-height: 1.65; resize: vertical; }
+
+  /* Stone-cut buttons: the chipped corners are the brand mark. */
+  .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; font-weight: 600; font-size: 14px; overflow: hidden; cursor: pointer;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn:focus-visible { outline-offset: -4px; outline-color: #fff; }
+  .btn-primary { background: linear-gradient(100deg, #8b35ff, #b52ee0 45%, #ff3cac); background-size: 180% 100%; color: #fff; transition: background-position .5s; }
+  .btn-primary:hover:not(:disabled) { background-position: 100% 0; }
+  .btn-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 30%, #ffffff66 50%, transparent 70%); translate: -120% 0; }
+  .btn-primary:hover:not(:disabled)::after { translate: 120% 0; transition: translate .7s ease; }
+  .btn-ghost { background: #171b30; color: var(--color-ink); box-shadow: inset 0 0 0 1px #ffffff1f; transition: background .2s, box-shadow .2s; }
+  .btn-ghost:hover:not(:disabled) { background: #0f2b40; box-shadow: inset 0 0 0 1px #00d9ff88; }
+  .btn-icon { transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+  .btn:hover:not(:disabled) .btn-icon { transform: rotate(-10deg) scale(1.18); }
+
+  .aurora { position: absolute; border-radius: 999px; filter: blur(110px); opacity: .22; animation: drift 22s ease-in-out infinite alternate; }
+  .shimmer { background: linear-gradient(90deg, #ffffff08, #8b35ff2b, #ffffff08); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; border-radius: 8px; }
+}
+
+@keyframes drift { to { transform: translate3d(9vw, 7vh, 0) scale(1.25); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
