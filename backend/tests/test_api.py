@@ -65,12 +65,18 @@ def test_gateway_without_key_fails_honestly(client):
     assert client.get("/api/dashboard/metrics").json()["requests"] == 0
 
 
-def test_api_key_guard(client):
+def test_only_gateway_and_pricing_need_the_key(client):
     settings.app_api_key = "secret"
+    msg = {"messages": [{"role": "user", "content": TEXT}]}
     try:
-        assert client.get("/api/dashboard/metrics").status_code == 401
-        assert client.get("/api/dashboard/metrics", headers={"X-API-Key": "secret"}).status_code == 200
-        assert client.get("/api/health").status_code == 200
+        assert client.post("/api/compress", json={"text": TEXT}).status_code == 200
+        assert client.get("/api/dashboard/metrics").status_code == 200
+        assert client.post("/api/gateway/chat", json={**msg, "preview": True}).status_code == 200
+        assert client.post("/api/gateway/chat", json=msg).status_code == 401
+        assert client.put("/api/settings/pricing", json={"pricing": {"m": {"input": 1, "output": 1}}}).status_code == 401
+        h = {"X-API-Key": "secret"}
+        assert client.put("/api/settings/pricing", json={"pricing": {"m": {"input": 1, "output": 1}}}, headers=h).status_code == 200
+        assert client.post("/api/gateway/chat", json=msg, headers=h).status_code == 503  # key ok, no provider key
     finally:
         settings.app_api_key = ""
 

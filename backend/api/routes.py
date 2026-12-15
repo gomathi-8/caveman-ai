@@ -1,11 +1,12 @@
 import time
 from datetime import timedelta
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from sqlalchemy import func, select
 
 from ..core.cache import cache
 from ..core.config import settings
+from ..core.security import require_key
 from ..database.db import engine as db_engine, session_scope
 from ..engines.benchmarking import runner
 from ..engines.semantic import similarity as sem
@@ -93,7 +94,9 @@ def _call(provider, model, messages, max_tokens):
 
 
 @router.post("/gateway/chat")
-def gateway_chat(body: ChatIn):
+def gateway_chat(body: ChatIn, request: Request):
+    if not body.preview:  # preview never calls the provider, so it stays public
+        require_key(request)
     provider = PROVIDERS[body.provider]
     original = [m.model_dump() for m in body.messages]
     started = time.perf_counter()
@@ -190,5 +193,6 @@ def read_pricing():
 
 
 @router.put("/settings/pricing")
-def write_pricing(body: PricingIn):
+def write_pricing(body: PricingIn, request: Request):
+    require_key(request)
     return {"pricing": set_pricing({k: v.model_dump() for k, v in body.pricing.items()})}

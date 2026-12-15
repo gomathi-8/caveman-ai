@@ -1,5 +1,4 @@
 import logging
-import secrets
 import time
 from contextlib import asynccontextmanager
 
@@ -28,10 +27,6 @@ app = FastAPI(title="Caveman AI", version="1.0.0", lifespan=lifespan)
 async def guard_and_log(request: Request, call_next):
     started = time.perf_counter()
     path = request.url.path
-    if settings.app_api_key and path.startswith("/api") and path != "/api/health" and request.method != "OPTIONS":
-        given = request.headers.get("x-api-key", "")
-        if not secrets.compare_digest(given.encode(), settings.app_api_key.encode()):
-            return JSONResponse({"detail": "Missing or wrong API key. Add it in Settings."}, 401)
     try:
         response = await call_next(request)
     except Exception:
