@@ -1,6 +1,13 @@
 # Caveman AI
 Think less. Optimize more. An LLM prompt and context optimization platform.
 
+**Live demo:** https://caveman-ai.vercel.app
+
+**Demo password:** available on request. Contact me at gomathisasikala89@gmail.com
+After opening the site, go to Settings, enter the password under "Backend access key" and click "Use key".
+
+Note: the demo runs on a free server, so the first load can take about a minute.
+
 ## Run it on Windows (PowerShell)
 Needs Python 3.12 or newer and Node.js 22 or newer.
 
